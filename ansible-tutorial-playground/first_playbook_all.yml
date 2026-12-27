@@ -1,0 +1,39 @@
+---
+
+- hosts: all
+  name: First playbook all
+  become: true
+  vars_files:
+    - ./vars/variables.yml
+  tasks:
+
+  - name: update repository index
+    apt:
+      update_cache: yes
+    changed_when: false
+    when: ansible_distribution == "Ubuntu"
+
+  - name: Add README.md
+    copy:
+      src: README.md
+      dest: /home/simon
+      owner: root
+      group: root
+
+  - name: Add simon-ansible user
+    user:
+      name: "{{ user }}"
+      groups:
+        - root
+
+  - name: Add ssh key (user simon-ansible)
+    ansible.builtin.authorized_key:
+      user: simon-ansible
+      key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM0IWm4fVLFOYFydagOnkqaEvu9jnTUARRUYfQ0XnxFR ansible"
+      
+  - name: Add sudoers file (user simon-ansible)
+    copy:
+      src: sudoer_simon_ansible
+      dest: /etc/sudoers.d/simon-ansible
+      owner: root
+      group: root

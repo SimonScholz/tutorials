@@ -1,0 +1,9 @@
+---
+
+- name: First playbook all
+  hosts: all
+  become: true
+  roles:
+    - apt_update
+    - copy_readme
+    - user_create

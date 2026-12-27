@@ -1,0 +1,7 @@
+- name: Add README.md
+  ansible.builtin.copy:
+    src: README.md
+    dest: /home/simon
+    owner: root
+    group: root
+    mode: "0644"
